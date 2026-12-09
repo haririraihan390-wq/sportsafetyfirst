@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sport Safety First</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f6f4;--surface:#ffffff;--ink:#14221f;--muted:#4d605b;--teal:#0f3d3e;--on-teal:#f3f6f4;--alert:#d94a0f;--alert-soft:#fde8de;--ok:#1d7a4f;--ok-soft:#dff3e8;--line:#cfdad5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1917;--surface:#15272a;--ink:#e8f0ed;--muted:#a3b8b2;--teal:#0a2a2b;--on-teal:#e8f0ed;--alert:#ff8a54;--alert-soft:#3a2216;--ok:#5fd19a;--ok-soft:#14352a;--line:#2a4443}}
+:root[data-theme="dark"]{--bg:#0d1917;--surface:#15272a;--ink:#e8f0ed;--muted:#a3b8b2;--teal:#0a2a2b;--on-teal:#e8f0ed;--alert:#ff8a54;--alert-soft:#3a2216;--ok:#5fd19a;--ok-soft:#14352a;--line:#2a4443}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:17px}
+header{background:var(--teal);color:var(--on-teal);padding:14px 20px 0}
+.brand{font-weight:800;font-size:18px;max-width:760px;margin:0 auto 10px}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:760px;margin:0 auto}
+nav a{color:var(--on-teal);text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap;font-size:15px;opacity:.8}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1;font-weight:600}
+nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--alert);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+section{display:none}
+section.on{display:block}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:26px;margin:0 0 8px;line-height:1.2}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 14px;max-width:62ch}
+.lead{font-size:19px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 14px}
+.check{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.check button{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.check button .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);display:grid;place-items:center;font-weight:800;color:transparent}
+.check button[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.check button[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.status{padding:14px 16px;border-radius:12px;font-weight:600;background:var(--alert-soft);color:var(--alert)}
+.status.ready{background:var(--ok-soft);color:var(--ok)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--on-teal);display:grid;place-items:center;font-size:14px;font-weight:600}
+.warn{border-left:6px solid var(--alert);background:var(--alert-soft);padding:14px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.price div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.price b{display:block;font-size:30px;color:var(--alert);line-height:1}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .ans{padding:12px 16px}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;margin-right:6px}
+.t-m{background:var(--alert-soft);color:var(--alert)}
+.t-f{background:var(--ok-soft);color:var(--ok)}
+ul{padding-left:20px;margin:0 0 14px}
+footer{max-width:760px;margin:0 auto;padding:0 20px 28px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:no-preference){section.on{animation:in .25s ease}@keyframes in{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">Sport Safety First</div>
+<nav id="nav" aria-label="Menu utama">
+<a href="#beranda">Beranda</a>
+<a href="#pemanasan">Pemanasan</a>
+<a href="#cedera">Cedera</a>
+<a href="#mitos">Mitos vs Fakta</a>
+<a href="#sumber">Sumber</a>
+</nav>
+</header>
+<main>
+
+<section id="beranda">
+<h1>Olahraga seru, badan tetap aman.</h1>
+<p class="lead">Sebagian besar cedera olahraga bisa dicegah dengan kebiasaan kecil sebelum mulai. Cek dulu daftar di bawah.</p>
+<h2>Siap olahraga?</h2>
+<p>Ketuk setiap poin yang sudah kamu lakukan.</p>
+<div class="check" id="check">
+<button aria-pressed="false"><span class="box">✓</span>Sudah makan ringan dan minum air</button>
+<button aria-pressed="false"><span class="box">✓</span>Pakai sepatu dan pakaian yang sesuai</button>
+<button aria-pressed="false"><span class="box">✓</span>Kondisi badan sehat, tidak nyeri atau pusing</button>
+<button aria-pressed="false"><span class="box">✓</span>Area olahraga aman, tidak licin atau berlubang</button>
+<button aria-pressed="false"><span class="box">✓</span>Sudah pemanasan 5–10 menit</button>
+</div>
+<div class="status" id="status" role="status">Belum siap: 0 dari 5 poin selesai.</div>
+<div class="card" style="margin-top:20px">
+<h3>Tentang website ini</h3>
+<p style="margin:0">Dibuat oleh Kelompok 4 untuk mini project Literasi Digital (LD100 PKO). Isinya tips mencegah cedera saat berolahraga, dengan sumber informasi yang bisa dicek.</p>
+</div>
+</section>
+
+<section id="pemanasan">
+<h2>Pemanasan dan pendinginan</h2>
+<p>Pemanasan menaikkan suhu otot dan detak jantung secara bertahap. Pendinginan membantu tubuh kembali tenang setelah latihan.</p>
+<div class="card">
+<h3>Pemanasan (5–10 menit)</h3>
+<ol class="steps">
+<li>Jalan cepat atau jogging pelan selama 2–3 menit.</li>
+<li>Putar sendi: pergelangan tangan, bahu, pinggul, lutut, pergelangan kaki.</li>
+<li>Gerakan dinamis: ayunan kaki, lunge, high knees.</li>
+<li>Latih gerakan olahraga utamamu dengan intensitas ringan.</li>
+</ol>
+</div>
+<div class="card">
+<h3>Pendinginan (5–10 menit)</h3>
+<ol class="steps">
+<li>Turunkan intensitas pelan-pelan, misalnya jalan santai.</li>
+<li>Peregangan statis: tahan tiap otot sekitar 15–30 detik.</li>
+<li>Atur napas sampai detak jantung mendekati normal.</li>
+<li>Minum air putih.</li>
+</ol>
+</div>
+<div class="warn"><b>Ingat:</b> berhenti kalau muncul nyeri tajam, pusing, atau sesak napas.</div>
+</section>
+
+<section id="cedera">
+<h2>Cedera umum dan pencegahannya</h2>
+<details><summary>Keseleo (sprain) pada pergelangan kaki</summary><div class="ans"><p>Ligamen tertarik karena kaki terpuntir.</p><p><b>Cegah:</b> pakai sepatu yang pas, hindari permukaan tidak rata, latih keseimbangan.</p></div></details>
+<details><summary>Otot tertarik (strain)</summary><div class="ans"><p>Serat otot melar atau robek, sering saat sprint atau lompat.</p><p><b>Cegah:</b> pemanasan cukup, naikkan beban latihan sedikit demi sedikit.</p></div></details>
+<details><summary>Kram otot</summary><div class="ans"><p>Otot mengencang tiba-tiba. Penyebabnya beragam, antara lain otot lelah dan kurang cairan.</p><p><b>Cegah:</b> cukup minum, jangan memaksakan diri, istirahat saat lelah.</p></div></details>
+<details><summary>Lecet dan melepuh</summary><div class="ans"><p>Gesekan sepatu atau pakaian.</p><p><b>Cegah:</b> pakai kaus kaki yang menyerap keringat dan sepatu yang ukurannya tepat.</p></div></details>
+<details><summary>Nyeri lutut</summary><div class="ans"><p>Sering muncul saat lari atau lompat berlebihan.</p><p><b>Cegah:</b> kuatkan otot paha, mendarat dengan lutut sedikit menekuk, beri hari istirahat.</p></div></details>
+
+<h2 style="margin-top:26px">Pertolongan pertama: PRICE</h2>
+<div class="price">
+<div><b>P</b>Protection<br>lindungi bagian yang cedera</div>
+<div><b>R</b>Rest<br>istirahatkan</div>
+<div><b>I</b>Ice<br>kompres dingin, jangan langsung ke kulit</div>
+<div><b>C</b>Compression<br>balut dengan elastis</div>
+<div><b>E</b>Elevation<br>tinggikan di atas jantung</div>
+</div>
+<div class="warn"><b>Segera ke dokter</b> kalau bengkak parah, bagian tubuh tampak berubah bentuk, tidak bisa menumpu beban, atau terasa mati rasa.</div>
+</section>
+
+<section id="mitos">
+<h2>Mitos vs fakta</h2>
+<p>Tebak dulu, lalu ketuk untuk melihat jawabannya.</p>
+<details><summary>“No pain, no gain”: olahraga harus sampai sakit.</summary><div class="ans"><span class="tag t-m">Mitos</span>Pegal ringan setelah latihan itu wajar. Nyeri tajam adalah tanda bahaya, jadi berhenti dan istirahat.</div></details>
+<details><summary>Peregangan statis yang lama sebelum olahraga mencegah cedera.</summary><div class="ans"><span class="tag t-m">Mitos</span>Sebelum olahraga, gerakan dinamis lebih dianjurkan. Peregangan statis lebih cocok setelah latihan.</div></details>
+<details><summary>Kompres es sebaiknya dibungkus kain, tidak langsung ke kulit.</summary><div class="ans"><span class="tag t-f">Fakta</span>Es langsung bisa melukai kulit. Bungkus dengan kain tipis dan kompres sekitar 15–20 menit.</div></details>
+<details><summary>Kram pasti karena kurang makan pisang.</summary><div class="ans"><span class="tag t-m">Mitos</span>Penyebab kram beragam, misalnya otot lelah, kurang cairan, atau latihan terlalu berat. Tidak bisa dijawab hanya dengan satu makanan.</div></details>
+<details><summary>Sepatu yang sesuai jenis olahraga bisa menurunkan risiko cedera.</summary><div class="ans"><span class="tag t-f">Fakta</span>Sepatu lari, futsal, dan basket dirancang berbeda untuk menahan gerakan yang berbeda.</div></details>
+
+<div class="card"><h3>Cek informasi sebelum membagikan</h3>
+<ul style="margin:0"><li>Siapa penulisnya? Apakah ahli atau lembaga kesehatan?</li><li>Apakah ada sumber atau penelitian yang bisa dicek?</li><li>Kapan dibuat? Apakah masih terbaru?</li></ul></div>
+</section>
+
+<section id="sumber">
+<h2>Sumber informasi</h2>
+<p>Informasi di website ini dirangkum dari sumber berikut. Cek langsung situsnya untuk detail lengkap.</p>
+<div class="card"><ul style="margin:0">
+<li>Kementerian Kesehatan RI (Kemenkes): panduan aktivitas fisik dan olahraga</li>
+<li>World Health Organization (WHO): Guidelines on Physical Activity and Sedentary Behaviour</li>
+<li>Mayo Clinic: sprains and strains, muscle cramps</li>
+<li>American College of Sports Medicine (ACSM): panduan pemanasan dan pendinginan</li>
+<li>NHS (UK): sprains and strains</li>
+</ul></div>
+<div class="card"><h3>Tim pembuat</h3><p style="margin:0">Kelompok 4, Literasi Digital (LD100 PKO P15)</p></div>
+</section>
+
+</main>
+<footer>Informasi ini bersifat edukasi dan bukan pengganti saran dokter.</footer>
+
+<script>
+(function(){
+var views=["beranda","pemanasan","cedera","mitos","sumber"];
+function show(){
+var h=(location.hash||"").replace("#","");
+if(views.indexOf(h)<0)h="beranda";
+views.forEach(function(v){document.getElementById(v).classList.toggle("on",v===h)});
+document.querySelectorAll("#nav a").forEach(function(a){
+if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+});
+window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);show();
+var btns=document.querySelectorAll("#check button"),st=document.getElementById("status");
+function upd(){
+var n=0;btns.forEach(function(b){if(b.getAttribute("aria-pressed")==="true")n++});
+if(n===btns.length){st.textContent="Siap! Semua poin selesai. Selamat berolahraga.";st.className="status ready"}
+else{st.textContent="Belum siap: "+n+" dari "+btns.length+" poin selesai.";st.className="status"}
+}
+btns.forEach(function(b){b.addEventListener("click",function(){
+b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");upd();
+})});
+})();
+</script>
+</body>
+</html>
